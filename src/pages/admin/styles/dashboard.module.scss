@@ -1,0 +1,232 @@
+.root {
+  display: flex;
+  height: 100vh;
+  background: #0a0a0a;
+  color: #fff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sidebar {
+  width: 280px;
+  background: #111;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1a1a1a;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 50px;
+  letter-spacing: 3px;
+  color: #fff;
+  padding: 0 10px;
+  text-transform: uppercase;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navItem {
+  padding: 14px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #777;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &.active {
+    background: #fff;
+    color: #000;
+  }
+}
+
+.logoutBtn {
+  padding: 14px;
+  background: rgba(255, 77, 77, 0.1);
+  border: 1px solid rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: auto;
+  font-weight: 600;
+
+  &:hover {
+    background: #ff4d4d;
+    color: #fff;
+  }
+}
+
+.main {
+  flex: 1;
+  padding: 60px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #0a0a0a 0%, #111 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.pageTitle {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.addBtn {
+  padding: 14px 28px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.projectCard {
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+
+  &:hover {
+    border-color: #444;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+    .projectActions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.cardImage {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: #222;
+  border-bottom: 1px solid #222;
+}
+
+.cardContent {
+  padding: 24px;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.cardMeta {
+  color: #666;
+  font-size: 14px;
+  display: flex;
+  gap: 15px;
+}
+
+.projectActions {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.actionBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  font-size: 18px;
+
+  &.edit {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+  }
+
+  &.delete {
+    background: rgba(255, 77, 77, 0.9);
+    color: #fff;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 100px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px dashed #222;
+  border-radius: 30px;
+  
+  h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+}
+
+.loadingOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px;
+  gap: 20px;
+  color: #444;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #222;
+  border-top-color: #fff;
+  border-radius: 50%;
+}

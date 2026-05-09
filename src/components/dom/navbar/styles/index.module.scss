@@ -1,0 +1,40 @@
+@import '@src/styles/functions';
+
+.root {
+  position: fixed;
+  z-index: 2;
+  opacity: 0;
+  top: 0;
+  inset-inline-start: 0;
+  padding: var(--layout-columns-gap) 0;
+  padding-inline: var(--layout-margin);
+  width: 100%;
+  pointer-events: none;
+  scale: 1;
+  background-color: rgba(240, 244, 241, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  .innerHeader {
+    height: 3.1vw;
+    @include mobile {
+      height: 6.5vw;
+    }
+
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    > a {
+      pointer-events: all;
+    }
+    .rightContainer {
+      pointer-events: all;
+
+      display: flex;
+      gap: var(--layout-columns-gap);
+      align-items: center;
+    }
+  }
+}

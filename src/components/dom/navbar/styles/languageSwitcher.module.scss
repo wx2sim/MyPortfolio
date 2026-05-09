@@ -1,0 +1,129 @@
+@import '@src/styles/functions';
+
+.container {
+  position: relative;
+  margin-inline-end: desktop-vw(16px);
+  pointer-events: auto;
+
+  @include mobile {
+    margin-inline-end: mobile-vw(12px);
+  }
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: desktop-vw(8px);
+  background-color: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 100px;
+  padding: desktop-vw(6px) desktop-vw(12px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .flag {
+    font-size: desktop-vw(16px);
+  }
+
+  .label {
+    font-size: desktop-vw(12px);
+    font-weight: 750;
+    color: var(--black);
+  }
+
+  @include mobile {
+    gap: mobile-vw(8px);
+    padding: mobile-vw(6px) mobile-vw(12px);
+
+    .flag {
+      font-size: mobile-vw(18px);
+    }
+
+    .label {
+      font-size: mobile-vw(14px);
+    }
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 120%;
+  inset-inline-end: 0;
+  background-color: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: desktop-vw(12px);
+  list-style: none;
+  padding: desktop-vw(8px);
+  min-width: desktop-vw(100px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: desktop-vw(4px);
+  animation: fadeIn 0.2s ease-out;
+
+  @include mobile {
+    border-radius: mobile-vw(12px);
+    padding: mobile-vw(8px);
+    min-width: mobile-vw(120px);
+    gap: mobile-vw(4px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: desktop-vw(10px);
+  padding: desktop-vw(8px) desktop-vw(12px);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: desktop-vw(8px);
+  font-size: desktop-vw(12px);
+  font-weight: 650;
+  color: var(--black);
+  transition: all 0.2s ease;
+  text-align: left;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  &.active {
+    background-color: var(--black);
+    color: var(--white);
+  }
+
+  .flag {
+    font-size: desktop-vw(16px);
+  }
+
+  @include mobile {
+    gap: mobile-vw(10px);
+    padding: mobile-vw(10px) mobile-vw(14px);
+    font-size: mobile-vw(14px);
+    border-radius: mobile-vw(8px);
+
+    .flag {
+      font-size: mobile-vw(18px);
+    }
+  }
+}
