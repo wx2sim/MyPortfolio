@@ -17,12 +17,16 @@ import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
 const Time = dynamic(() => import('@src/components/dom/Time'), { ssr: false });
-const GoTop = dynamic(() => import('@src/components/dom/GoTop'), { ssr: false });
+const GoTop = dynamic(() => import('@src/components/dom/GoTop'), {
+  ssr: false,
+});
 
 function Footer() {
   const isMobile = useIsMobile();
   const footerRef = useRef();
-  const [isLoading, language] = useStore(useShallow((state) => [state.isLoading, state.language]));
+  const [isLoading, language] = useStore(
+    useShallow((state) => [state.isLoading, state.language]),
+  );
   const t = translations[language].footer;
   const tm = translations[language].menu;
   const windowSize = useWindowSize();
@@ -52,7 +56,10 @@ function Footer() {
               scroller: document?.querySelector('main'),
             });
           } else {
-            gsap.set(footerRef.current, { transform: 'translate(0%, 0%)', height: 'auto' });
+            gsap.set(footerRef.current, {
+              transform: 'translate(0%, 0%)',
+              height: 'auto',
+            });
           }
         }
       };
@@ -69,25 +76,46 @@ function Footer() {
   }, [isLoading, windowSize.height]);
 
   return (
-    <section ref={footerRef} className={clsx(styles.root, 'layout-grid-inner')} role="contentinfo">
-      <div style={{ gridColumn: isMobile ? '1 / 3' : '1 / 5' }} className={styles.linksContainer}>
+    <section
+      ref={footerRef}
+      className={clsx(styles.root, 'layout-grid-inner')}
+      role="contentinfo"
+    >
+      <div
+        style={{ gridColumn: isMobile ? '1 / 3' : '1 / 5' }}
+        className={styles.linksContainer}
+      >
         <AppearTitle isFooter>
           <h6 className={clsx(styles.title, 'h6')}>{t.sitemap}</h6>
           {menuLinks.slice(0, -1).map((link) => (
             <div key={link.title} className={styles.linkTextContainer}>
-              <LinkText className={styles.linkText} title={tm[link.title.toLowerCase()] || link.title} href={link.href}>
-                <span className="footer">{tm[link.title.toLowerCase()] || link.title}</span>
+              <LinkText
+                className={styles.linkText}
+                title={tm[link.title.toLowerCase()] || link.title}
+                href={link.href}
+              >
+                <span className="footer">
+                  {tm[link.title.toLowerCase()] || link.title}
+                </span>
               </LinkText>
             </div>
           ))}
         </AppearTitle>
       </div>
-      <div style={{ gridColumn: isMobile ? '3 / 7' : '5 / 9' }} className={styles.linksContainer}>
+      <div
+        style={{ gridColumn: isMobile ? '3 / 7' : '5 / 9' }}
+        className={styles.linksContainer}
+      >
         <AppearTitle isFooter>
           <h6 className={clsx(styles.title, 'h6')}>{t.follow}</h6>
           {footerLinks.map((link) => (
             <div key={link.title} className={styles.linkTextContainer}>
-              <LinkText target className={styles.linkText} title={link.title} href={link.href}>
+              <LinkText
+                target
+                className={styles.linkText}
+                title={link.title}
+                href={link.href}
+              >
                 <span className="footer">{link.title}</span>
               </LinkText>
             </div>
@@ -99,11 +127,23 @@ function Footer() {
           <h4 className={clsx(styles.workWithMe, 'h4')}>{t.workWithMe}</h4>
           <div>
             <div className={styles.link}>
-              <Link aria-label="Send email" scroll={false} href="mailto:mahdjoubi.wassim@gmail.com">
-                <h4 className={clsx(styles.email, 'h4')}>mahdjoubi.wassim@gmail.com</h4>
+              <Link
+                aria-label="Send email"
+                scroll={false}
+                href="mailto:mahdjoubi.wassim@gmail.com"
+              >
+                <h4 className={clsx(styles.email, 'h4')}>
+                  mahdjoubi.wassim@gmail.com
+                </h4>
               </Link>
               {/* class="link__graphic link__graphic--slide" */}
-              <svg className={clsx(styles.linkGraphic)} width="300%" height="100%" viewBox="0 0 1200 60" preserveAspectRatio="none">
+              <svg
+                className={clsx(styles.linkGraphic)}
+                width="300%"
+                height="100%"
+                viewBox="0 0 1200 60"
+                preserveAspectRatio="none"
+              >
                 <path d="M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0" />
               </svg>
             </div>
@@ -126,9 +166,17 @@ function Footer() {
           <div className={clsx('p-x', styles.middleText)}>{t.status}</div>
         </AppearTitle>
       </div>
-      <div className={styles.middleContainer} style={{ gridColumn: '13 / 17', textAlign: isMobile ? 'left' : 'right' }}>
+      <div
+        className={styles.middleContainer}
+        style={{
+          gridColumn: '13 / 17',
+          textAlign: isMobile ? 'left' : 'right',
+        }}
+      >
         <AppearTitle isFooter>
-          <div className="p-x">© {new Date().getFullYear()} · Wassim Mahdjoubi</div>
+          <div className="p-x">
+            © {new Date().getFullYear()} · Wassim Mahdjoubi
+          </div>
           <div className={clsx('p-x', styles.middleText)}>{t.rights}</div>
         </AppearTitle>
       </div>

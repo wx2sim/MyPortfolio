@@ -1,8 +1,9 @@
+import { useState, useRef, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import styles from '../styles/languageSwitcher.module.scss';
 import clsx from 'clsx';
-import { useState, useRef, useEffect } from 'react';
+
 
 const languages = [
   { code: 'en', label: 'EN', flag: '🇺🇸' },
@@ -13,12 +14,13 @@ const languages = [
 
 function LanguageSwitcher() {
   const [language, setLanguage] = useStore(
-    useShallow((state) => [state.language, state.setLanguage])
+    useShallow((state) => [state.language, state.setLanguage]),
   );
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const currentLang = languages.find((l) => l.code === language) || languages[0];
+  const currentLang =
+    languages.find((l) => l.code === language) || languages[0];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -46,10 +48,17 @@ function LanguageSwitcher() {
       {isOpen && (
         <ul className={styles.dropdown} role="listbox">
           {languages.map((lang) => (
-            <li key={lang.code} role="option" aria-selected={language === lang.code}>
+            <li
+              key={lang.code}
+              role="option"
+              aria-selected={language === lang.code}
+            >
               <button
                 type="button"
-                className={clsx(styles.option, language === lang.code && styles.active)}
+                className={clsx(
+                  styles.option,
+                  language === lang.code && styles.active,
+                )}
                 onClick={() => {
                   setLanguage(lang.code);
                   setIsOpen(false);

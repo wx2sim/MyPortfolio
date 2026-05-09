@@ -28,7 +28,11 @@ function Projects() {
   useEffect(() => {
     async function fetchFeaturedProjects() {
       try {
-        const { data, error } = await supabase.from('projects').select('*').order('created_at', { ascending: false }).limit(6);
+        const { data, error } = await supabase
+          .from('projects')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(6);
 
         if (error) throw error;
         setDbProjects(data || []);
@@ -90,7 +94,11 @@ function Projects() {
         </h1>
       </section>
 
-      <section ref={rootRef} id="projects" className={clsx(styles.root, 'layout-block-inner')}>
+      <section
+        ref={rootRef}
+        id="projects"
+        className={clsx(styles.root, 'layout-block-inner')}
+      >
         <div className={styles.innerContainer}>
           {dbProjects.map((project, index) => {
             const isLast = index === dbProjects.length - 1;
@@ -104,23 +112,44 @@ function Projects() {
             }
 
             return (
-              <Link aria-label={`Go ${project.title}`} id={project.id} key={project.id} scroll={false} href={`/projects/${project.slug}`} className={clsx(styles.card)}>
-                <div style={{ height: heightValue, top: topValue }} className={styles.projectsWrap}>
+              <Link
+                aria-label={`Go ${project.title}`}
+                id={project.id}
+                key={project.id}
+                scroll={false}
+                href={`/projects/${project.slug}`}
+                className={clsx(styles.card)}
+              >
+                <div
+                  style={{ height: heightValue, top: topValue }}
+                  className={styles.projectsWrap}
+                >
                   <div className={clsx(styles.container, 'layout-grid-inner')}>
                     <div className={styles.projectsDetails}>
                       <h6 className="h6">{project.date_year}</h6>
                       <h3 className="h3">{project.title}</h3>
                     </div>
                     <div className={styles.imageContainer}>
-                      <Image src={project.thumbnail_image} fill sizes="100%" alt={project.title} />
+                      <Image
+                        src={project.thumbnail_image}
+                        fill
+                        sizes="100%"
+                        alt={project.title}
+                      />
                     </div>
                   </div>
                 </div>
 
-                <div ref={(el) => (projectRefs.current[index] = el)} className={styles.canvas}>
+                <div
+                  ref={(el) => (projectRefs.current[index] = el)}
+                  className={styles.canvas}
+                >
                   <Image
                     priority
-                    className={clsx(index === 0 && styles.firstCard, index === dbProjects.length - 1 && styles.lastCard)}
+                    className={clsx(
+                      index === 0 && styles.firstCard,
+                      index === dbProjects.length - 1 && styles.lastCard,
+                    )}
                     src={project.thumbnail_image}
                     fill
                     sizes="100%"

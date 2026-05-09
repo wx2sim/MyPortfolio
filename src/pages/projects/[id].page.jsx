@@ -19,7 +19,9 @@ function Page({ project, nextProject }) {
   const isMobile = useIsMobile();
   const rightContainerRef = useRef();
   const leftContainerRef = useRef();
-  const [isLoading, setFluidColor] = useStore(useShallow((state) => [state.isLoading, state.setFluidColor]));
+  const [isLoading, setFluidColor] = useStore(
+    useShallow((state) => [state.isLoading, state.setFluidColor]),
+  );
   const windowSize = useWindowSize();
 
   const updateCSSVariables = (proj) => {
@@ -79,7 +81,11 @@ function Page({ project, nextProject }) {
     () => ({
       title: `WASS - ${project?.title || 'Project'}`,
       description: project?.description || 'Check out my work.',
-      keywords: [`${project?.title} project`, 'Software Engineering', 'Wassim Mahdjoubi'],
+      keywords: [
+        `${project?.title} project`,
+        'Software Engineering',
+        'Wassim Mahdjoubi',
+      ],
     }),
     [project],
   );
@@ -105,14 +111,22 @@ function Page({ project, nextProject }) {
 export async function getServerSideProps(context) {
   const { id } = context.params;
 
-  const { data: project, error } = await supabase.from('projects').select('*').eq('slug', id).single();
+  const { data: project, error } = await supabase
+    .from('projects')
+    .select('*')
+    .eq('slug', id)
+    .single();
 
   if (error || !project) {
     return { notFound: true };
   }
 
   // Fetch next project for the footer
-  const { data: nextProjects } = await supabase.from('projects').select('*').neq('id', project.id).limit(1);
+  const { data: nextProjects } = await supabase
+    .from('projects')
+    .select('*')
+    .neq('id', project.id)
+    .limit(1);
 
   return {
     props: {

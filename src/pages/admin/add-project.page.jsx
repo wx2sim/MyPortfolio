@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/router';
 import imageCompression from 'browser-image-compression';
 import { supabase } from '@src/lib/supabaseClient';
@@ -34,16 +34,18 @@ export default function AddProject() {
 
   // Dynamic Arrays State
   const [descriptions, setDescriptions] = useState(['']);
-  const [mediaItems, setMediaItems] = useState([{ file: null, tag: 'big', isRight: false }]);
+  const [mediaItems, setMediaItems] = useState([
+    { file: null, tag: 'big', isRight: false },
+  ]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleColorChange = (e) => {
     const { name, value } = e.target;
-    setColors(prev => ({ ...prev, [name]: value }));
+    setColors((prev) => ({ ...prev, [name]: value }));
   };
 
   const addDescription = () => setDescriptions([...descriptions, '']);
@@ -52,15 +54,18 @@ export default function AddProject() {
     newDescs[index] = value;
     setDescriptions(newDescs);
   };
-  const removeDescription = (index) => setDescriptions(descriptions.filter((_, i) => i !== index));
+  const removeDescription = (index) =>
+    setDescriptions(descriptions.filter((_, i) => i !== index));
 
-  const addMediaItem = () => setMediaItems([...mediaItems, { file: null, tag: 'big', isRight: false }]);
+  const addMediaItem = () =>
+    setMediaItems([...mediaItems, { file: null, tag: 'big', isRight: false }]);
   const updateMediaItem = (index, field, value) => {
     const newMedia = [...mediaItems];
     newMedia[index][field] = value;
     setMediaItems(newMedia);
   };
-  const removeMediaItem = (index) => setMediaItems(mediaItems.filter((_, i) => i !== index));
+  const removeMediaItem = (index) =>
+    setMediaItems(mediaItems.filter((_, i) => i !== index));
 
   const uploadAndCompress = async (file) => {
     const fileExt = file.name.split('.').pop();
@@ -71,7 +76,11 @@ export default function AddProject() {
 
     if (file.type.startsWith('image/')) {
       setStatus(`Compressing ${file.name}...`);
-      const options = { maxSizeMB: 1, maxWidthOrHeight: 1920, useWebWorker: true };
+      const options = {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 1920,
+        useWebWorker: true,
+      };
       try {
         fileToUpload = await imageCompression(file, options);
       } catch (error) {
@@ -80,10 +89,14 @@ export default function AddProject() {
     }
 
     setStatus(`Uploading ${file.name}...`);
-    const { error } = await supabase.storage.from('portfolio-media').upload(filePath, fileToUpload);
+    const { error } = await supabase.storage
+      .from('portfolio-media')
+      .upload(filePath, fileToUpload);
     if (error) throw error;
 
-    const { data: { publicUrl } } = supabase.storage.from('portfolio-media').getPublicUrl(filePath);
+    const {
+      data: { publicUrl },
+    } = supabase.storage.from('portfolio-media').getPublicUrl(filePath);
     return publicUrl;
   };
 
@@ -93,13 +106,18 @@ export default function AddProject() {
     setStatus('Initializing...');
 
     try {
-      const uploadedImages = [];
-      for (const item of mediaItems) {
-        if (item.file) {
-          const publicUrl = await uploadAndCompress(item.file);
-          uploadedImages.push({ src: publicUrl, tag: item.tag, isRight: item.isRight });
-        }
-      }
+      const uploadedImages = await Promise.all(
+        mediaItems
+          .filter((item) => item.file)
+          .map(async (item) => {
+            const publicUrl = await uploadAndCompress(item.file);
+            return {
+              src: publicUrl,
+              tag: item.tag,
+              isRight: item.isRight,
+            };
+          })
+      );
 
       setStatus('Saving project data...');
       const { error } = await supabase.from('projects').insert({
@@ -109,9 +127,9 @@ export default function AddProject() {
         company: formData.company,
         live_link: formData.liveLink || undefined,
         colors: colors,
-        description: descriptions.filter(d => d.trim() !== ''),
+        description: descriptions.filter((d) => d.trim() !== ''),
         images: uploadedImages,
-        thumbnail_image: uploadedImages[0]?.src || ''
+        thumbnail_image: uploadedImages[0]?.src || '',
       });
 
       if (error) throw error;
@@ -132,25 +150,36 @@ export default function AddProject() {
         <div className={styles.container}>
           <header className={styles.header}>
             <h1 className={styles.title}>New Project</h1>
-            <button onClick={() => router.back()} className={styles.backBtn}>Exit Editor</button>
+            <button onClick={() => router.back()} className={styles.backBtn}>
+              Exit Editor
+            </button>
           </header>
 
           <div className={styles.form}>
             <nav className={styles.navSidebar}>
-              <button 
-                className={clsx(styles.navItem, activeSection === 'details' && styles.active)}
+              <button
+                className={clsx(
+                  styles.navItem,
+                  activeSection === 'details' && styles.active,
+                )}
                 onClick={() => setActiveSection('details')}
               >
                 Project Details
               </button>
-              <button 
-                className={clsx(styles.navItem, activeSection === 'colors' && styles.active)}
+              <button
+                className={clsx(
+                  styles.navItem,
+                  activeSection === 'colors' && styles.active,
+                )}
                 onClick={() => setActiveSection('colors')}
               >
                 Visual Style
               </button>
-              <button 
-                className={clsx(styles.navItem, activeSection === 'media' && styles.active)}
+              <button
+                className={clsx(
+                  styles.navItem,
+                  activeSection === 'media' && styles.active,
+                )}
                 onClick={() => setActiveSection('media')}
               >
                 Media Assets
@@ -166,40 +195,83 @@ export default function AddProject() {
                   <div className={styles.inputGrid}>
                     <div className={styles.inputGroup}>
                       <label>Title</label>
-                      <input name="title" required value={formData.title} onChange={handleInputChange} placeholder="e.g. Virtual Horizon" />
+                      <input
+                        name="title"
+                        required
+                        value={formData.title}
+                        onChange={handleInputChange}
+                        placeholder="e.g. Virtual Horizon"
+                      />
                     </div>
                     <div className={styles.inputGroup}>
                       <label>URL Slug</label>
-                      <input name="slug" required value={formData.slug} onChange={handleInputChange} placeholder="virtual-horizon" />
+                      <input
+                        name="slug"
+                        required
+                        value={formData.slug}
+                        onChange={handleInputChange}
+                        placeholder="virtual-horizon"
+                      />
                     </div>
                     <div className={styles.inputGroup}>
                       <label>Company / Client</label>
-                      <input name="company" required value={formData.company} onChange={handleInputChange} placeholder="Metaverse Inc." />
+                      <input
+                        name="company"
+                        required
+                        value={formData.company}
+                        onChange={handleInputChange}
+                        placeholder="Metaverse Inc."
+                      />
                     </div>
                     <div className={styles.inputGroup}>
                       <label>Release Year</label>
-                      <input name="date" required value={formData.date} onChange={handleInputChange} placeholder="2024" />
+                      <input
+                        name="date"
+                        required
+                        value={formData.date}
+                        onChange={handleInputChange}
+                        placeholder="2024"
+                      />
                     </div>
                     <div className={styles.inputGroup}>
                       <label>Live URL</label>
-                      <input name="liveLink" value={formData.liveLink} onChange={handleInputChange} placeholder="https://..." />
+                      <input
+                        name="liveLink"
+                        value={formData.liveLink}
+                        onChange={handleInputChange}
+                        placeholder="https://..."
+                      />
                     </div>
                   </div>
 
                   <div style={{ marginTop: '40px' }}>
                     <div className={styles.sectionHeader}>
                       <h2 className={styles.sectionTitle}>Project Story</h2>
-                      <button type="button" onClick={addDescription} className={styles.addBtn}>+ Add Block</button>
+                      <button
+                        type="button"
+                        onClick={addDescription}
+                        className={styles.addBtn}
+                      >
+                        + Add Block
+                      </button>
                     </div>
                     <div className={styles.dynamicList}>
                       {descriptions.map((desc, idx) => (
                         <div key={idx} className={styles.dynamicItem}>
-                          <textarea 
-                            value={desc} 
-                            onChange={(e) => updateDescription(idx, e.target.value)} 
+                          <textarea
+                            value={desc}
+                            onChange={(e) =>
+                              updateDescription(idx, e.target.value)
+                            }
                             placeholder="Tell the story of this project..."
                           />
-                          <button type="button" onClick={() => removeDescription(idx)} className={styles.removeBtn}>×</button>
+                          <button
+                            type="button"
+                            onClick={() => removeDescription(idx)}
+                            className={styles.removeBtn}
+                          >
+                            ×
+                          </button>
                         </div>
                       ))}
                     </div>
@@ -213,14 +285,30 @@ export default function AddProject() {
                     <h2 className={styles.sectionTitle}>Global Palette</h2>
                   </div>
                   <div className={styles.colorPickerGroup}>
-                    {Object.keys(colors).map(key => (
+                    {Object.keys(colors).map((key) => (
                       <div key={key} className={styles.colorItem}>
-                        <div className={styles.colorPreview} style={{ backgroundColor: colors[key] }}>
-                          <input type="color" name={key} value={colors[key]} onChange={handleColorChange} />
+                        <div
+                          className={styles.colorPreview}
+                          style={{ backgroundColor: colors[key] }}
+                        >
+                          <input
+                            type="color"
+                            name={key}
+                            value={colors[key]}
+                            onChange={handleColorChange}
+                          />
                         </div>
                         <div className={styles.colorInfo}>
-                          <span className={styles.colorLabel}>{key.replace(/([A-Z])/g, ' $1')}</span>
-                          <input type="text" name={key} value={colors[key]} onChange={handleColorChange} spellCheck={false} />
+                          <span className={styles.colorLabel}>
+                            {key.replace(/([A-Z])/g, ' $1')}
+                          </span>
+                          <input
+                            type="text"
+                            name={key}
+                            value={colors[key]}
+                            onChange={handleColorChange}
+                            spellCheck={false}
+                          />
                         </div>
                       </div>
                     ))}
@@ -232,22 +320,35 @@ export default function AddProject() {
                 <div className={styles.sectionCard}>
                   <div className={styles.sectionHeader}>
                     <h2 className={styles.sectionTitle}>Asset Gallery</h2>
-                    <button type="button" onClick={addMediaItem} className={styles.addBtn}>+ Add Asset</button>
+                    <button
+                      type="button"
+                      onClick={addMediaItem}
+                      className={styles.addBtn}
+                    >
+                      + Add Asset
+                    </button>
                   </div>
                   <div className={styles.dynamicList}>
                     {mediaItems.map((item, idx) => (
                       <div key={idx} className={styles.mediaCard}>
                         <div className={styles.inputGroup}>
                           <label>File Upload</label>
-                          <input 
-                            type="file" 
+                          <input
+                            type="file"
                             accept="image/*,video/*"
-                            onChange={(e) => updateMediaItem(idx, 'file', e.target.files[0])}
+                            onChange={(e) =>
+                              updateMediaItem(idx, 'file', e.target.files[0])
+                            }
                           />
                         </div>
                         <div className={styles.inputGroup}>
                           <label>Grid Size</label>
-                          <select value={item.tag} onChange={(e) => updateMediaItem(idx, 'tag', e.target.value)}>
+                          <select
+                            value={item.tag}
+                            onChange={(e) =>
+                              updateMediaItem(idx, 'tag', e.target.value)
+                            }
+                          >
                             <option value="small">Small</option>
                             <option value="medium">Medium</option>
                             <option value="big">Big</option>
@@ -256,16 +357,31 @@ export default function AddProject() {
                         </div>
                         <div className={styles.checkboxGroup}>
                           <label>Align Right</label>
-                          <input 
-                            type="checkbox" 
-                            checked={item.isRight} 
-                            onChange={(e) => updateMediaItem(idx, 'isRight', e.target.checked)}
+                          <input
+                            type="checkbox"
+                            checked={item.isRight}
+                            onChange={(e) =>
+                              updateMediaItem(idx, 'isRight', e.target.checked)
+                            }
                           />
-                          <span style={{ fontSize: '10px', color: '#444', textAlign: 'center', marginTop: '5px' }}>
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              color: '#444',
+                              textAlign: 'center',
+                              marginTop: '5px',
+                            }}
+                          >
                             Pushes image to the right side of the grid
                           </span>
                         </div>
-                        <button type="button" onClick={() => removeMediaItem(idx)} className={styles.removeBtn}>×</button>
+                        <button
+                          type="button"
+                          onClick={() => removeMediaItem(idx)}
+                          className={styles.removeBtn}
+                        >
+                          ×
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -275,11 +391,13 @@ export default function AddProject() {
           </div>
 
           <footer className={styles.stickyFooter}>
-            <span className={styles.status}>{status || 'All changes saved locally'}</span>
-            <button 
-              type="button" 
-              onClick={handleSubmit} 
-              disabled={loading || !formData.title || !formData.slug} 
+            <span className={styles.status}>
+              {status || 'All changes saved locally'}
+            </span>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={loading || !formData.title || !formData.slug}
               className={styles.submitBtn}
             >
               {loading ? 'Publishing...' : 'Publish Project'}

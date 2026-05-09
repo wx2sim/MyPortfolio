@@ -37,7 +37,11 @@ function Page() {
 
   return (
     <>
-      <CustomHead title={t.title} description={t.description} keywords={baseKeywords} />
+      <CustomHead
+        title={t.title}
+        description={t.description}
+        keywords={baseKeywords}
+      />
       <Home />
       <About />
       <Career />

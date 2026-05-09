@@ -14,9 +14,22 @@ import { useShallow } from 'zustand/react/shallow';
 import translations from '@src/constants/translations';
 
 function MenuLinks() {
-  const timeline = useRef(gsap.timeline({ paused: true, defaults: { duration: 0.92, ease: 'expo.inOut' } }));
+  const timeline = useRef(
+    gsap.timeline({
+      paused: true,
+      defaults: { duration: 0.92, ease: 'expo.inOut' },
+    }),
+  );
   const isMobile = useIsMobile();
-  const [isMenuOpen, setIsMenuOpen, lenis, isLoading, language] = useStore(useShallow((state) => [state.isMenuOpen, state.setIsMenuOpen, state.lenis, state.isLoading, state.language]));
+  const [isMenuOpen, setIsMenuOpen, lenis, isLoading, language] = useStore(
+    useShallow((state) => [
+      state.isMenuOpen,
+      state.setIsMenuOpen,
+      state.lenis,
+      state.isLoading,
+      state.language,
+    ]),
+  );
   const t = translations[language];
   const tm = t.menu;
   const tn = t.navbar;
@@ -34,13 +47,41 @@ function MenuLinks() {
     gsap.set(refs.menuLinksItemsRef.current, { x: '-100%' });
 
     gsapTimeline
-      .to(refs.menuRef.current, { autoAlpha: 1, stagger: 0.01, pointerEvents: 'auto' }, 0)
+      .to(
+        refs.menuRef.current,
+        { autoAlpha: 1, stagger: 0.01, pointerEvents: 'auto' },
+        0,
+      )
       .to(fluidCanvas, { duration: 0, opacity: 0 }, 0)
-      .to(refs.menuLinksItemsRef.current, { x: 0, stagger: 0.016, pointerEvents: 'auto' }, 0)
-      .to('main', { borderRadius: '1.3888888889vw', border: '2px solid #f0f4f1', scale: 0.9, pointerEvents: 'none', left: '-40vw' }, 0)
+      .to(
+        refs.menuLinksItemsRef.current,
+        { x: 0, stagger: 0.016, pointerEvents: 'auto' },
+        0,
+      )
+      .to(
+        'main',
+        {
+          borderRadius: '1.3888888889vw',
+          border: '2px solid #f0f4f1',
+          scale: 0.9,
+          pointerEvents: 'none',
+          left: '-40vw',
+        },
+        0,
+      )
       .to(layout, { opacity: isMobile ? 0.05 : 0.3, height: '90svh' }, 0)
       .to(scrollbar, { opacity: 0, right: '46vw', scale: 0.9 }, 0)
-      .to(header, { autoAlpha: 0, left: '-40vw', top: isMobile ? '6vw' : '3vw', scale: 0.9, overwrite: true }, 0);
+      .to(
+        header,
+        {
+          autoAlpha: 0,
+          left: '-40vw',
+          top: isMobile ? '6vw' : '3vw',
+          scale: 0.9,
+          overwrite: true,
+        },
+        0,
+      );
   };
 
   useEffect(() => {
@@ -56,6 +97,7 @@ function MenuLinks() {
       }
       ctx.kill();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoading, isMobile]);
 
   useEffect(() => {
@@ -77,7 +119,7 @@ function MenuLinks() {
         lenis.scrollTo(mainHeight, {
           duration: 1.5,
           force: true,
-          easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+          easing: (time) => Math.min(1, 1.001 - 2 ** (-10 * time)),
           onComplete: () => {
             lenis.start();
           },
@@ -93,10 +135,17 @@ function MenuLinks() {
           menuLinksItemsRef.current[index + 1] = el;
         }}
         key={link.title}
-        className={clsx(styles.menuListItem, pathname === link.href && styles.menuListItemActive)}
+        className={clsx(
+          styles.menuListItem,
+          pathname === link.href && styles.menuListItemActive,
+        )}
       >
         {link.href !== undefined ? (
-          <Link aria-label={`Go ${tm[link.title.toLowerCase()] || link.title}`} scroll={false} href={link.href}>
+          <Link
+            aria-label={`Go ${tm[link.title.toLowerCase()] || link.title}`}
+            scroll={false}
+            href={link.href}
+          >
             <span>{tm[link.title.toLowerCase()] || link.title}</span>
           </Link>
         ) : (
@@ -142,7 +191,11 @@ function MenuLinks() {
               key={link.title}
               className={styles.menuListItem}
             >
-              <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href}>
+              <Link
+                aria-label={`Go ${link.title}`}
+                scroll={false}
+                href={link.href}
+              >
                 <span>{link.title}</span>
               </Link>
             </div>
@@ -150,37 +203,55 @@ function MenuLinks() {
         </div>
         <div
           ref={(el) => {
-            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
+            menuLinksItemsRef.current[
+              menuLinks.length + projectsLinks.length + 3
+            ] = el;
           }}
           className={styles.menuList}
         >
           <div
             role="presentation"
             ref={(el) => {
-              menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
+              menuLinksItemsRef.current[
+                menuLinks.length + projectsLinks.length + 3
+              ] = el;
             }}
             className={styles.menuListItem}
           >
-            <Link aria-label="Send email" scroll={false} href="mailto:mahdjoubi.wassim@gmail.com">
+            <Link
+              aria-label="Send email"
+              scroll={false}
+              href="mailto:mahdjoubi.wassim@gmail.com"
+            >
               <span>{tn.getInTouch}</span>
             </Link>
           </div>
         </div>
         <div
           ref={(el) => {
-            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 4] = el;
+            menuLinksItemsRef.current[
+              menuLinks.length + projectsLinks.length + 4
+            ] = el;
           }}
           className={styles.menuList}
         >
           {footerLinks.map((link, index) => (
             <div
               ref={(el) => {
-                menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + index + 4] = el;
+                menuLinksItemsRef.current[
+                  menuLinks.length + projectsLinks.length + index + 4
+                ] = el;
               }}
               key={link.title}
               className={styles.menuListItem}
             >
-              <Link aria-label={`Find me on ${link.title}`} target="_blank" rel="noopener noreferrer" scroll={false} href={link.href}>
+              <Link
+                aria-label={`Find me on ${link.title}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                scroll={false}
+                href={link.href}
+              >
                 <span>{link.title}</span>
               </Link>
             </div>

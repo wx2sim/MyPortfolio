@@ -7,7 +7,9 @@ import styles from './styles/quote.module.scss';
 import TextOpacity from '@src/components/animationComponents/textOpacity/Index';
 
 function Quote() {
-  const [isLoading, language] = useStore(useShallow((state) => [state.isLoading, state.language]));
+  const [isLoading, language] = useStore(
+    useShallow((state) => [state.isLoading, state.language]),
+  );
   const t = translations[language].quote;
 
   const rootRef = useRef();
@@ -16,12 +18,10 @@ function Quote() {
   return (
     <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
       <h3 ref={textRef} className={clsx(styles.text, 'h3', 'bidi-text')}>
-        {!isLoading && (
-          /* prettier-ignore */
-          <TextOpacity textRef={textRef.current} trigger={rootRef.current}>
+        {!isLoading && /* prettier-ignore */
+        <TextOpacity textRef={textRef.current} trigger={rootRef.current}>
             {t.text}
-          </TextOpacity>
-        )}
+          </TextOpacity>}
       </h3>
     </section>
   );

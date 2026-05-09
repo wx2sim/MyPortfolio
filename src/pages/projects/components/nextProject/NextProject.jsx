@@ -19,7 +19,13 @@ function NextProject({ nextProject }) {
       </section>
       <section className={clsx(styles.nextRoot, 'layout-block-inner')}>
         <div className={styles.innerContainer}>
-          <Link aria-label={`Go ${title}`} id={nextProject?.id} scroll={false} href={`/projects/${slug}`} className={clsx(styles.card)}>
+          <Link
+            aria-label={`Go ${title}`}
+            id={nextProject?.id}
+            scroll={false}
+            href={`/projects/${slug}`}
+            className={clsx(styles.card)}
+          >
             <div className={styles.projectsWrap}>
               <div className={clsx(styles.container, 'layout-grid-inner')}>
                 <div className={styles.projectsDetails}>

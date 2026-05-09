@@ -31,8 +31,14 @@ function Career() {
             .timeline({
               scrollTrigger: {
                 trigger: rootRef.current,
-                start: index === 0 ? `top-=${vw(35)}` : `top+=${vw(35 + 5.5555556 * index)}`,
-                end: index === 0 ? `bottom-=${vw(35 + 5.5555556 * index)}` : `bottom+=${vw(25)}`,
+                start:
+                  index === 0
+                    ? `top-=${vw(35)}`
+                    : `top+=${vw(35 + 5.5555556 * index)}`,
+                end:
+                  index === 0
+                    ? `bottom-=${vw(35 + 5.5555556 * index)}`
+                    : `bottom+=${vw(25)}`,
                 toggleActions: 'play none reverse none',
                 scrub: true,
                 scroller: document?.querySelector('main'),
@@ -82,12 +88,18 @@ function Career() {
           <AppearTitle>
             <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
             <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+            <div className="p-l">
+              incididunt ut labore et dolore magna aliqua.
+            </div>
             <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
+            <div className="p-l">
+              exercitation ullamco laboris nisi ut aliquip
+            </div>
             <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
             <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+            <div className="p-l">
+              esse cillum dolore eu fugiat nulla pariatur.
+            </div>
           </AppearTitle>
         </div>
       ) : null}
@@ -104,17 +116,29 @@ function Career() {
               <h6 className="h6">2024 - Present</h6>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Full Stack Software Engineer</h4>
+              <h4 className={clsx('h4', 'bold', styles.title)}>
+                Full Stack Software Engineer
+              </h4>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
               <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+              <div className="p-l">
+                incididunt ut labore et dolore magna aliqua.
+              </div>
               <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
-              <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-              <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-              <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+              <div className="p-l">
+                exercitation ullamco laboris nisi ut aliquip
+              </div>
+              <div className="p-l">
+                ex ea commodo consequat. Duis aute irure
+              </div>
+              <div className="p-l">
+                dolor in reprehenderit in voluptate velit
+              </div>
+              <div className="p-l">
+                esse cillum dolore eu fugiat nulla pariatur.
+              </div>
             </AppearTitle>
           </div>
         </>
@@ -143,12 +167,18 @@ function Career() {
           <AppearTitle>
             <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
             <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+            <div className="p-l">
+              incididunt ut labore et dolore magna aliqua.
+            </div>
             <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
+            <div className="p-l">
+              exercitation ullamco laboris nisi ut aliquip
+            </div>
             <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
             <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+            <div className="p-l">
+              esse cillum dolore eu fugiat nulla pariatur.
+            </div>
           </AppearTitle>
         </div>
       ) : null}
@@ -164,17 +194,29 @@ function Career() {
               <h6 className="h6">2020 - 2022</h6>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Master Degree</h4>
+              <h4 className={clsx('h4', 'bold', styles.title)}>
+                Master Degree
+              </h4>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
               <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+              <div className="p-l">
+                incididunt ut labore et dolore magna aliqua.
+              </div>
               <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
-              <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-              <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-              <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+              <div className="p-l">
+                exercitation ullamco laboris nisi ut aliquip
+              </div>
+              <div className="p-l">
+                ex ea commodo consequat. Duis aute irure
+              </div>
+              <div className="p-l">
+                dolor in reprehenderit in voluptate velit
+              </div>
+              <div className="p-l">
+                esse cillum dolore eu fugiat nulla pariatur.
+              </div>
             </AppearTitle>
           </div>
           <div className={styles.fourthEmpty} />
@@ -203,12 +245,18 @@ function Career() {
           <AppearTitle>
             <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
             <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+            <div className="p-l">
+              incididunt ut labore et dolore magna aliqua.
+            </div>
             <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
+            <div className="p-l">
+              exercitation ullamco laboris nisi ut aliquip
+            </div>
             <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
             <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+            <div className="p-l">
+              esse cillum dolore eu fugiat nulla pariatur.
+            </div>
           </AppearTitle>
         </div>
       ) : null}
@@ -225,17 +273,29 @@ function Career() {
               <h6 className="h6">2016 - 2020</h6>
             </AppearTitle>
             <AppearTitle>
-              <h4 className={clsx('h4', 'bold', styles.title)}>Bechlor Degree in CS</h4>
+              <h4 className={clsx('h4', 'bold', styles.title)}>
+                Bechlor Degree in CS
+              </h4>
             </AppearTitle>
             <AppearTitle>
               <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
               <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">incididunt ut labore et dolore magna aliqua.</div>
+              <div className="p-l">
+                incididunt ut labore et dolore magna aliqua.
+              </div>
               <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">exercitation ullamco laboris nisi ut aliquip</div>
-              <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-              <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-              <div className="p-l">esse cillum dolore eu fugiat nulla pariatur.</div>
+              <div className="p-l">
+                exercitation ullamco laboris nisi ut aliquip
+              </div>
+              <div className="p-l">
+                ex ea commodo consequat. Duis aute irure
+              </div>
+              <div className="p-l">
+                dolor in reprehenderit in voluptate velit
+              </div>
+              <div className="p-l">
+                esse cillum dolore eu fugiat nulla pariatur.
+              </div>
             </AppearTitle>
           </div>
         </>

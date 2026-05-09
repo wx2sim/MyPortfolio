@@ -10,7 +10,8 @@ import translations from '@src/constants/translations';
 
 const seo = {
   title: 'Wassim - About',
-  description: 'My academic background in system engineering, combined with hands-on expertise in modern frameworks, empowers me to solve complex architectural problems efficiently and ensure the successful deployment of your product.',
+  description:
+    'My academic background in system engineering, combined with hands-on expertise in modern frameworks, empowers me to solve complex architectural problems efficiently and ensure the successful deployment of your product.',
   keywords: [
     'Wassim',
     'About Wassim Mahdjoubi',
@@ -32,7 +33,11 @@ function Page() {
 
   return (
     <>
-      <CustomHead title={t.title} description={t.description} keywords={seo.keywords} />
+      <CustomHead
+        title={t.title}
+        description={t.description}
+        keywords={seo.keywords}
+      />
 
       <Hero />
       <Overview />

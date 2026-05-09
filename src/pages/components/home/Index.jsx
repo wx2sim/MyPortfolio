@@ -48,8 +48,8 @@ const performMoves = (rectangles, gridWidth, gridHeight) => {
         k === 0 || validMoves.length === 0
           ? Math.floor(Math.random() * rectangles.length)
           : rectangles.findIndex(
-            (_, idx) => !validMoves.some((move) => move.index === idx),
-          );
+              (_, idx) => !validMoves.some((move) => move.index === idx),
+            );
 
       if (randomRectIndex === -1) break;
 
@@ -99,7 +99,7 @@ function Home() {
   const isMobile = useIsMobile();
   const [language] = useStore(useShallow((state) => [state.language]));
   const t = translations[language].home;
-  
+
   const [timeline, setTimeline] = useState(null);
   const rootRef = useRef();
   const rectRefs = useRef([]);
@@ -111,27 +111,27 @@ function Home() {
     () =>
       !isMobile
         ? [
-          { index: 0, x: '0.00%', y: '50.00%' },
-          { index: 1, x: '16.67%', y: '0.00%' },
-          { index: 2, x: '33.34%', y: '0.00%' },
-          { index: 3, x: '50.01%', y: '0.00%' },
-          { index: 4, x: '66.68%', y: '50.00%' },
-          { index: 5, x: '83.35%', y: '50.00%' },
-          { index: 6, x: '33.34%', y: '50.00%' },
-        ]
+            { index: 0, x: '0.00%', y: '50.00%' },
+            { index: 1, x: '16.67%', y: '0.00%' },
+            { index: 2, x: '33.34%', y: '0.00%' },
+            { index: 3, x: '50.01%', y: '0.00%' },
+            { index: 4, x: '66.68%', y: '50.00%' },
+            { index: 5, x: '83.35%', y: '50.00%' },
+            { index: 6, x: '33.34%', y: '50.00%' },
+          ]
         : [
-          { index: 0, x: '0.00%', y: '0.00%' },
-          { index: 1, x: '20.00%', y: '0.00%' },
-          { index: 2, x: '60.00%', y: '0.00%' },
-          { index: 3, x: '20.00%', y: '20.00%' },
-          { index: 4, x: '80.00%', y: '20.00%' },
-          { index: 5, x: '20.00%', y: '40.00%' },
-          { index: 6, x: '60.00%', y: '40.00%' },
-          { index: 7, x: '40.00%', y: '60.00%' },
-          { index: 8, x: '80.00%', y: '60.00%' },
-          { index: 9, x: '20.00%', y: '80.00%' },
-          { index: 10, x: '60.00%', y: '80.00%' },
-        ],
+            { index: 0, x: '0.00%', y: '0.00%' },
+            { index: 1, x: '20.00%', y: '0.00%' },
+            { index: 2, x: '60.00%', y: '0.00%' },
+            { index: 3, x: '20.00%', y: '20.00%' },
+            { index: 4, x: '80.00%', y: '20.00%' },
+            { index: 5, x: '20.00%', y: '40.00%' },
+            { index: 6, x: '60.00%', y: '40.00%' },
+            { index: 7, x: '40.00%', y: '60.00%' },
+            { index: 8, x: '80.00%', y: '60.00%' },
+            { index: 9, x: '20.00%', y: '80.00%' },
+            { index: 10, x: '60.00%', y: '80.00%' },
+          ],
     [isMobile],
   );
 
@@ -302,7 +302,13 @@ function Home() {
               height="100.3%"
             />
             <mask id="mask" x="0" y="0">
-              <rect className={styles.mask1} x="0" y="0" width="100%" height="100.3%" />
+              <rect
+                className={styles.mask1}
+                x="0"
+                y="0"
+                width="100%"
+                height="100.3%"
+              />
               {renderRects}
             </mask>
           </svg>

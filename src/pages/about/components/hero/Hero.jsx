@@ -57,7 +57,14 @@ function Hero() {
       </header>
       <div className={styles.wrapper}>
         <div ref={heroImageRef} className={styles.imageContainer}>
-          <Image priority quality={100} src="/WASSIM/back.webp" sizes="100%" fill alt="Wassim Mahdjoubi Back" />
+          <Image
+            priority
+            quality={100}
+            src="/WASSIM/back.webp"
+            sizes="100%"
+            fill
+            alt="Wassim Mahdjoubi Back"
+          />
         </div>
       </div>
     </section>

@@ -5,13 +5,13 @@ import MenuLinks from '@src/components/dom/navbar/components/MenuLinks';
 import LanguageSwitcher from '@src/components/dom/navbar/components/LanguageSwitcher';
 import clsx from 'clsx';
 import styles from '@src/components/dom/navbar/styles/index.module.scss';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import useIsMobile from '@src/hooks/useIsMobile';
 import { useRouter } from 'next/router';
 import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
-import { useRef } from 'react';
+
 import translations from '@src/constants/translations';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -21,7 +21,9 @@ gsap.registerPlugin(ScrollTrigger);
 function Navbar() {
   const isMobile = useIsMobile();
   const router = useRouter();
-  const [lenis, language] = useStore(useShallow((state) => [state.lenis, state.language]));
+  const [lenis, language] = useStore(
+    useShallow((state) => [state.lenis, state.language]),
+  );
   const t = translations[language];
 
   const scrollToPosition = useCallback(
@@ -30,7 +32,7 @@ function Navbar() {
         lenis.scrollTo(position, {
           duration,
           force: true,
-          easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+          easing: (time) => Math.min(1, 1.001 - 2 ** (-10 * time)),
           onComplete: () => {
             lenis.start();
           },
@@ -86,7 +88,12 @@ function Navbar() {
 
           <div className={styles.rightContainer}>
             {!isMobile && <LanguageSwitcher />}
-            {!isMobile && <ButtonLink href="mailto:mahdjoubi.wassim@gmail.com" label={t.navbar.getInTouch} />}
+            {!isMobile && (
+              <ButtonLink
+                href="mailto:mahdjoubi.wassim@gmail.com"
+                label={t.navbar.getInTouch}
+              />
+            )}
             <MenuButton />
           </div>
         </div>

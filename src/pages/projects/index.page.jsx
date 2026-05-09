@@ -15,8 +15,16 @@ import { supabase } from '@src/lib/supabaseClient';
 
 const seo = {
   title: 'WASS - Projects',
-  description: 'Explore my portfolio to see a range of software engineering projects, from web applications to mobile apps.',
-  keywords: ['WASS Projects', 'Portfolio Showcase', 'Software Engineering', 'React', 'Next.js', 'Algeria'],
+  description:
+    'Explore my portfolio to see a range of software engineering projects, from web applications to mobile apps.',
+  keywords: [
+    'WASS Projects',
+    'Portfolio Showcase',
+    'Software Engineering',
+    'React',
+    'Next.js',
+    'Algeria',
+  ],
 };
 
 function Page() {
@@ -33,7 +41,10 @@ function Page() {
   useEffect(() => {
     async function fetchAllProjects() {
       try {
-        const { data, error } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
+        const { data, error } = await supabase
+          .from('projects')
+          .select('*')
+          .order('created_at', { ascending: false });
 
         if (error) throw error;
         setDbProjects(data || []);
@@ -92,7 +103,10 @@ function Page() {
       <section className={clsx(styles.titleContainer, 'layout-block-inner')}>
         <h1 className={clsx(styles.title, 'h1')}>All Projects</h1>
       </section>
-      <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
+      <section
+        ref={rootRef}
+        className={clsx(styles.root, 'layout-block-inner')}
+      >
         <div className={styles.innerContainer}>
           {dbProjects.map((project, index) => {
             const isLast = index === dbProjects.length - 1;
@@ -106,15 +120,35 @@ function Page() {
             }
 
             return (
-              <Link aria-label={`Go ${project.title}`} id={project.id} key={project.id} scroll={false} href={`/projects/${project.slug}`} className={clsx(styles.card)}>
-                <div style={{ height: heightValue, top: topValue }} className={styles.projectsWrap}>
+              <Link
+                aria-label={`Go ${project.title}`}
+                id={project.id}
+                key={project.id}
+                scroll={false}
+                href={`/projects/${project.slug}`}
+                className={clsx(styles.card)}
+              >
+                <div
+                  style={{ height: heightValue, top: topValue }}
+                  className={styles.projectsWrap}
+                >
                   <div className={clsx(styles.container, 'layout-grid-inner')}>
                     <div className={styles.projectsDetails}>
-                      <h6 className={clsx(styles.text, 'h6')}>{project.date_year}</h6>
-                      <h3 className={clsx(styles.text, 'h3')}>{project.title}</h3>
+                      <h6 className={clsx(styles.text, 'h6')}>
+                        {project.date_year}
+                      </h6>
+                      <h3 className={clsx(styles.text, 'h3')}>
+                        {project.title}
+                      </h3>
                     </div>
                     <div className={styles.imageContainer}>
-                      <Image priority={index === 0} sizes="100%" src={project.thumbnail_image} fill alt={project.title} />
+                      <Image
+                        priority={index === 0}
+                        sizes="100%"
+                        src={project.thumbnail_image}
+                        fill
+                        alt={project.title}
+                      />
                     </div>
                   </div>
                 </div>
@@ -124,7 +158,17 @@ function Page() {
                   }}
                   className={styles.canvas}
                 >
-                  <Image priority={index === 0} sizes="100%" className={clsx(index === 0 && styles.firstCard, isLast && styles.lastCard)} src={project.thumbnail_image} fill alt={project.title} />
+                  <Image
+                    priority={index === 0}
+                    sizes="100%"
+                    className={clsx(
+                      index === 0 && styles.firstCard,
+                      isLast && styles.lastCard,
+                    )}
+                    src={project.thumbnail_image}
+                    fill
+                    alt={project.title}
+                  />
                 </div>
               </Link>
             );

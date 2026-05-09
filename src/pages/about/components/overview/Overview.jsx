@@ -19,17 +19,23 @@ function Overview() {
             <h3 className="h3">{t.quote1}</h3>
             <h3 className="h3">{t.quote2}</h3>
             <h3 className="h3">
-              {t.quote3.split(' ')[0]} <span className="medium">{t.quote3.split(' ')[1]}</span>
+              {t.quote3.split(' ')[0]}{' '}
+              <span className="medium">{t.quote3.split(' ')[1]}</span>
             </h3>
             <h3 className="h3">
-              {t.quote4.split(' ')[0]} <span className="medium">{t.quote4.split(' ')[1]}</span>.
+              {t.quote4.split(' ')[0]}{' '}
+              <span className="medium">{t.quote4.split(' ')[1]}</span>.
             </h3>
           </AppearTitle>
         ) : (
           <AppearTitle key="desktop-queto">
-            <h3 className="h3">{t.quote1} {t.quote2}</h3>
             <h3 className="h3">
-              {t.quote3.split(' ')[0]} <span className="medium">{t.quote3.split(' ')[1]}</span> {t.quote4.split(' ')[0]}
+              {t.quote1} {t.quote2}
+            </h3>
+            <h3 className="h3">
+              {t.quote3.split(' ')[0]}{' '}
+              <span className="medium">{t.quote3.split(' ')[1]}</span>{' '}
+              {t.quote4.split(' ')[0]}
             </h3>
             <h3 className="h3">
               <span className="medium">{t.quote4.split(' ')[1]}</span>.

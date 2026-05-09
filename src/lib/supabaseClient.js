@@ -7,4 +7,5 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('Missing Supabase environment variables');
 }
 
+// eslint-disable-next-line import/prefer-default-export
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

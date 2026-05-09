@@ -7,7 +7,14 @@ import { useStore } from '@src/store';
 import translations from '@src/constants/translations';
 
 function MenuButton() {
-  const [setIsMenuOpen, lenis, isLoading, language] = useStore(useShallow((state) => [state.setIsMenuOpen, state.lenis, state.isLoading, state.language]));
+  const [setIsMenuOpen, lenis, isLoading, language] = useStore(
+    useShallow((state) => [
+      state.setIsMenuOpen,
+      state.lenis,
+      state.isLoading,
+      state.language,
+    ]),
+  );
   const t = translations[language].navbar;
 
   const handleClick = useCallback(() => {
@@ -18,7 +25,14 @@ function MenuButton() {
   }, [isLoading, setIsMenuOpen, lenis]);
 
   return (
-    <button type="button" onClick={handleClick} aria-label="Open Menu" aria-expanded={false} aria-controls="menu" className={clsx('p-xs', styles.button)}>
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label="Open Menu"
+      aria-expanded={false}
+      aria-controls="menu"
+      className={clsx('p-xs', styles.button)}
+    >
       <PerspectiveText label={t.menu} className={clsx('p-x', styles.label)} />
     </button>
   );

@@ -72,25 +72,17 @@ function About() {
         <div className={clsx(styles.descWrapper)} ref={animatedImageRef}>
           <AppearTitle key={language}>
             <div className="p-l bidi-text">{t.desc1}</div>
-
           </AppearTitle>
         </div>
         {!isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapperBottom)}>
           {!isMobile ? (
             <AppearTitle key={`desktop-descWrapperBottom-${language}`}>
-              <h6 className="h6 bidi-text">
-                {t.desc2}
-              </h6>
-
+              <h6 className="h6 bidi-text">{t.desc2}</h6>
             </AppearTitle>
           ) : (
             <AppearTitle key={`mobile-descWrapperBottom-${language}`}>
-              <h6 className="h6 bidi-text">
-                {' '}
-                {t.desc2}
-              </h6>
-
+              <h6 className="h6 bidi-text"> {t.desc2}</h6>
             </AppearTitle>
           )}
           <div className={clsx(styles.buttonContainer)}>
