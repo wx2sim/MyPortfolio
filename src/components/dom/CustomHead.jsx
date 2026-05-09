@@ -19,12 +19,6 @@ const getSchema = () => ({
     'https://twitter.com/',
     'https://www.instagram.com/wx2sim/',
   ],
-  alumniOf: [
-    { '@type': 'Organization', name: 'Company 1' },
-    { '@type': 'Organization', name: 'Company 2' },
-    { '@type': 'Organization', name: 'Company 3' },
-    { '@type': 'Organization', name: 'Company 4' },
-  ],
 });
 
 function CustomHead({ title = '', description, keywords }) {

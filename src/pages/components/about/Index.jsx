@@ -71,7 +71,7 @@ function About() {
         {isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapper)} ref={animatedImageRef}>
           <AppearTitle key={language}>
-            <div className="p-l bidi-text">{t.desc1}</div>
+            <h6 className="h6 bidi-text">{t.desc1}</h6>
           </AppearTitle>
         </div>
         {!isMobile ? renderImageContainer() : null}
