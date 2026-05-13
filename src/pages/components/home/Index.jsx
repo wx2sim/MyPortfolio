@@ -48,8 +48,8 @@ const performMoves = (rectangles, gridWidth, gridHeight) => {
         k === 0 || validMoves.length === 0
           ? Math.floor(Math.random() * rectangles.length)
           : rectangles.findIndex(
-              (_, idx) => !validMoves.some((move) => move.index === idx),
-            );
+            (_, idx) => !validMoves.some((move) => move.index === idx),
+          );
 
       if (randomRectIndex === -1) break;
 
@@ -111,27 +111,27 @@ function Home() {
     () =>
       !isMobile
         ? [
-            { index: 0, x: '0.00%', y: '50.00%' },
-            { index: 1, x: '16.67%', y: '0.00%' },
-            { index: 2, x: '33.34%', y: '0.00%' },
-            { index: 3, x: '50.01%', y: '0.00%' },
-            { index: 4, x: '66.68%', y: '50.00%' },
-            { index: 5, x: '83.35%', y: '50.00%' },
-            { index: 6, x: '33.34%', y: '50.00%' },
-          ]
+          { index: 0, x: '0.00%', y: '50.00%' },
+          { index: 1, x: '16.67%', y: '0.00%' },
+          { index: 2, x: '33.34%', y: '0.00%' },
+          { index: 3, x: '50.01%', y: '0.00%' },
+          { index: 4, x: '66.68%', y: '50.00%' },
+          { index: 5, x: '83.35%', y: '50.00%' },
+          { index: 6, x: '33.34%', y: '50.00%' },
+        ]
         : [
-            { index: 0, x: '0.00%', y: '0.00%' },
-            { index: 1, x: '20.00%', y: '0.00%' },
-            { index: 2, x: '60.00%', y: '0.00%' },
-            { index: 3, x: '20.00%', y: '20.00%' },
-            { index: 4, x: '80.00%', y: '20.00%' },
-            { index: 5, x: '20.00%', y: '40.00%' },
-            { index: 6, x: '60.00%', y: '40.00%' },
-            { index: 7, x: '40.00%', y: '60.00%' },
-            { index: 8, x: '80.00%', y: '60.00%' },
-            { index: 9, x: '20.00%', y: '80.00%' },
-            { index: 10, x: '60.00%', y: '80.00%' },
-          ],
+          { index: 0, x: '0.00%', y: '0.00%' },
+          { index: 1, x: '20.00%', y: '0.00%' },
+          { index: 2, x: '60.00%', y: '0.00%' },
+          { index: 3, x: '20.00%', y: '20.00%' },
+          { index: 4, x: '80.00%', y: '20.00%' },
+          { index: 5, x: '20.00%', y: '40.00%' },
+          { index: 6, x: '60.00%', y: '40.00%' },
+          { index: 7, x: '40.00%', y: '60.00%' },
+          { index: 8, x: '80.00%', y: '60.00%' },
+          { index: 9, x: '20.00%', y: '80.00%' },
+          { index: 10, x: '60.00%', y: '80.00%' },
+        ],
     [isMobile],
   );
 
@@ -272,11 +272,9 @@ function Home() {
           <h2 className="h2">{t.title}</h2>
           <h2 className={clsx('h2', 'bold')}>{t.subtitle}</h2>
         </div>
-        {!isMobile && (
-          <h6 className={clsx('h6', styles.rightContainer, 'bidi-text')}>
-            {t.intro}
-          </h6>
-        )}
+        <h6 className={clsx('h6', styles.rightContainer, 'bidi-text')}>
+          {t.intro}
+        </h6>
       </div>
 
       <div className={styles.bottomContainer}>
@@ -315,12 +313,7 @@ function Home() {
           <div ref={divWrapper} />
         </div>
       </div>
-      {isMobile && (
-        <div className={styles.rightContainerMobile}>
-          {/* prettier-ignore */}
-          <h6 className="h6 bidi-text">{t.intro}</h6>
-        </div>
-      )}
+
 
       <div ref={infiniteTextRef} className={styles.infiniteContainer}>
         <InfiniteText text={t.scrollDown} length={5} />

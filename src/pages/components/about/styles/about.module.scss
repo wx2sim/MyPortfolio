@@ -56,14 +56,20 @@
     }
 
     .descWrapperBottom {
-      grid-column: 9 / 15;
+      grid-column: 3 / 15;
+      text-align: center;
+      margin-top: calc(var(--layout-columns-gap) * 2);
+      
       @include mobile {
         grid-column: 1 / 7;
-        margin-top: calc(var(--layout-columns-gap) * 1);
+        text-align: center;
+        margin-top: calc(var(--layout-columns-gap) * 3);
       }
 
       .buttonContainer {
-        margin-top: var(--layout-columns-gap);
+        margin-top: calc(var(--layout-columns-gap) * 1.5);
+        margin-left: auto;
+        margin-right: auto;
         width: max-content;
       }
     }

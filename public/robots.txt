@@ -1,1 +1,9 @@
+# *
+User-agent: *
+Allow: /
 
+# Host
+Host: wassim-mahdjoubi.vercel.app
+
+# Sitemaps
+Sitemap: wassim-mahdjoubi.vercel.app/sitemap.xml

@@ -83,16 +83,8 @@
     }
   }
 
-  &:nth-child(2) {
-    counter-reset: menulist2 4;
-    &::before {
-      font-weight: 700;
-      content: 'Selected Projects';
 
-      margin-bottom: var(--layout-columns-gap);
-    }
-  }
-  &:nth-child(3) {
+  &:nth-child(2) {
     display: none;
     @include mobile {
       display: block;

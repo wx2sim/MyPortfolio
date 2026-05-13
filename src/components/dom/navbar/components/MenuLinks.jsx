@@ -183,23 +183,7 @@ function MenuLinks() {
           }}
           className={styles.menuList}
         >
-          {projectsLinks.map((link, index) => (
-            <div
-              ref={(el) => {
-                menuLinksItemsRef.current[menuLinks.length + index + 2] = el;
-              }}
-              key={link.title}
-              className={styles.menuListItem}
-            >
-              <Link
-                aria-label={`Go ${link.title}`}
-                scroll={false}
-                href={link.href}
-              >
-                <span>{link.title}</span>
-              </Link>
-            </div>
-          ))}
+
         </div>
         <div
           ref={(el) => {

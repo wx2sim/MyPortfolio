@@ -9,10 +9,10 @@ const translations = {
       contact: 'Contact',
     },
     home: {
-      title: 'Remarkable',
-      subtitle: 'Virtual Experiences',
+      title: 'Together, We Can Make a',
+      subtitle: 'Differance',
       intro:
-        "I'm Wassim Mahdjoubi, a Full-Stack Software Engineer based in Algeria. With a Master's degree in System Engineering and Web Technology, I specialize in engineering high-performance web and mobile applications using clean architecture and exceptional, modern UI design.",
+        "Full-Stack Software Engineer based in Algeria, specializing in engineering high-performance web and mobile applications.",
       scrollDown: 'Scroll Down',
     },
     about: {

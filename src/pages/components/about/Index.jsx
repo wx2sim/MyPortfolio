@@ -1,4 +1,5 @@
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
+import WordTyping from '@src/components/animationComponents/wordTyping/Index';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Image from 'next/image';
 import clsx from 'clsx';
@@ -77,13 +78,9 @@ function About() {
         {!isMobile ? renderImageContainer() : null}
         <div className={clsx(styles.descWrapperBottom)}>
           {!isMobile ? (
-            <AppearTitle key={`desktop-descWrapperBottom-${language}`}>
-              <h6 className="h6 bidi-text">{t.desc2}</h6>
-            </AppearTitle>
+            <WordTyping key={`desktop-descWrapperBottom-${language}`} text={t.desc2} className="h6 bidi-text" />
           ) : (
-            <AppearTitle key={`mobile-descWrapperBottom-${language}`}>
-              <h6 className="h6 bidi-text"> {t.desc2}</h6>
-            </AppearTitle>
+            <WordTyping key={`mobile-descWrapperBottom-${language}`} text={t.desc2} className="h6 bidi-text" />
           )}
           <div className={clsx(styles.buttonContainer)}>
             <ButtonLink href="/about" label={t.button} />

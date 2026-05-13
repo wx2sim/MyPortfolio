@@ -68,7 +68,7 @@ function Career() {
       {isMobile ? <div className={styles.mobileEmpty} /> : null}
       {isMobile ? (
         <div className={styles.mobileCount}>
-          <AppearTitle>2024 - Now</AppearTitle>
+          <AppearTitle>2024 - Present</AppearTitle>
         </div>
       ) : null}
       <div
@@ -86,20 +86,13 @@ function Career() {
             <h4 className={clsx('h4', 'bold')}>Full Stack Software Engineer</h4>
           </AppearTitle>
           <AppearTitle>
-            <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-            <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">
-              incididunt ut labore et dolore magna aliqua.
-            </div>
-            <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">
-              exercitation ullamco laboris nisi ut aliquip
-            </div>
-            <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-            <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">
-              esse cillum dolore eu fugiat nulla pariatur.
-            </div>
+            <div className="p-l">Working as a freelance engineer, I architect</div>
+            <div className="p-l">and deploy robust, end-to-end solutions.</div>
+            <div className="p-l">Utilizing modern frameworks like the MERN</div>
+            <div className="p-l">stack, Next.js, and Flutter, I build highly</div>
+            <div className="p-l">optimized web and mobile applications,</div>
+            <div className="p-l">ensuring seamless user experiences and</div>
+            <div className="p-l">efficient backend performance.</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -121,24 +114,13 @@ function Career() {
               </h4>
             </AppearTitle>
             <AppearTitle>
-              <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-              <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">
-                incididunt ut labore et dolore magna aliqua.
-              </div>
-              <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">
-                exercitation ullamco laboris nisi ut aliquip
-              </div>
-              <div className="p-l">
-                ex ea commodo consequat. Duis aute irure
-              </div>
-              <div className="p-l">
-                dolor in reprehenderit in voluptate velit
-              </div>
-              <div className="p-l">
-                esse cillum dolore eu fugiat nulla pariatur.
-              </div>
+              <div className="p-l">Working as a freelance engineer, I architect</div>
+              <div className="p-l">and deploy robust, end-to-end solutions.</div>
+              <div className="p-l">Utilizing modern frameworks like the MERN</div>
+              <div className="p-l">stack, Next.js, and Flutter, I build highly</div>
+              <div className="p-l">optimized web and mobile applications,</div>
+              <div className="p-l">ensuring seamless user experiences and</div>
+              <div className="p-l">efficient backend performance.</div>
             </AppearTitle>
           </div>
         </>
@@ -165,20 +147,13 @@ function Career() {
             <h4 className={clsx('h4', 'bold')}>Master Degree</h4>
           </AppearTitle>
           <AppearTitle>
-            <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-            <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">
-              incididunt ut labore et dolore magna aliqua.
-            </div>
-            <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">
-              exercitation ullamco laboris nisi ut aliquip
-            </div>
-            <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-            <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">
-              esse cillum dolore eu fugiat nulla pariatur.
-            </div>
+            <div className="p-l">Deepened my academic and practical expertise</div>
+            <div className="p-l">by specializing in Systems Engineering and</div>
+            <div className="p-l">Web Technology. During this time, I honed</div>
+            <div className="p-l">my ability to approach development with a</div>
+            <div className="p-l">systems-thinking mindset, learning how to</div>
+            <div className="p-l">design clean architectures and bridge the gap</div>
+            <div className="p-l">between complex logic and user design.</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -199,24 +174,13 @@ function Career() {
               </h4>
             </AppearTitle>
             <AppearTitle>
-              <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-              <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">
-                incididunt ut labore et dolore magna aliqua.
-              </div>
-              <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">
-                exercitation ullamco laboris nisi ut aliquip
-              </div>
-              <div className="p-l">
-                ex ea commodo consequat. Duis aute irure
-              </div>
-              <div className="p-l">
-                dolor in reprehenderit in voluptate velit
-              </div>
-              <div className="p-l">
-                esse cillum dolore eu fugiat nulla pariatur.
-              </div>
+              <div className="p-l">Deepened my academic and practical expertise</div>
+              <div className="p-l">by specializing in Systems Engineering and</div>
+              <div className="p-l">Web Technology. During this time, I honed</div>
+              <div className="p-l">my ability to approach development with a</div>
+              <div className="p-l">systems-thinking mindset, learning how to</div>
+              <div className="p-l">design clean architectures and bridge the gap</div>
+              <div className="p-l">between complex logic and user design.</div>
             </AppearTitle>
           </div>
           <div className={styles.fourthEmpty} />
@@ -240,23 +204,16 @@ function Career() {
       {isMobile ? (
         <div className={styles.textMobile}>
           <AppearTitle>
-            <h4 className={clsx('h4', 'bold')}>Bechlor Degree in CS</h4>
+            <h4 className={clsx('h4', 'bold')}>Bachelor Degree in CS</h4>
           </AppearTitle>
           <AppearTitle>
-            <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-            <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-            <div className="p-l">
-              incididunt ut labore et dolore magna aliqua.
-            </div>
-            <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-            <div className="p-l">
-              exercitation ullamco laboris nisi ut aliquip
-            </div>
-            <div className="p-l">ex ea commodo consequat. Duis aute irure</div>
-            <div className="p-l">dolor in reprehenderit in voluptate velit</div>
-            <div className="p-l">
-              esse cillum dolore eu fugiat nulla pariatur.
-            </div>
+            <div className="p-l">Established a strong foundational knowledge</div>
+            <div className="p-l">in computer science principles, algorithms,</div>
+            <div className="p-l">and software architecture. This period</div>
+            <div className="p-l">ignited my passion for programming and</div>
+            <div className="p-l">problem-solving, setting the technical</div>
+            <div className="p-l">groundwork for my future specialization</div>
+            <div className="p-l">in complex systems and web applications.</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -274,28 +231,17 @@ function Career() {
             </AppearTitle>
             <AppearTitle>
               <h4 className={clsx('h4', 'bold', styles.title)}>
-                Bechlor Degree in CS
+                Bachelor Degree in CS
               </h4>
             </AppearTitle>
             <AppearTitle>
-              <div className="p-l">Lorem ipsum dolor sit amet, consectetur</div>
-              <div className="p-l">adipiscing elit. Sed do eiusmod tempor</div>
-              <div className="p-l">
-                incididunt ut labore et dolore magna aliqua.
-              </div>
-              <div className="p-l">Ut enim ad minim veniam, quis nostrud</div>
-              <div className="p-l">
-                exercitation ullamco laboris nisi ut aliquip
-              </div>
-              <div className="p-l">
-                ex ea commodo consequat. Duis aute irure
-              </div>
-              <div className="p-l">
-                dolor in reprehenderit in voluptate velit
-              </div>
-              <div className="p-l">
-                esse cillum dolore eu fugiat nulla pariatur.
-              </div>
+              <div className="p-l">Established a strong foundational knowledge</div>
+              <div className="p-l">in computer science principles, algorithms,</div>
+              <div className="p-l">and software architecture. This period</div>
+              <div className="p-l">ignited my passion for programming and</div>
+              <div className="p-l">problem-solving, setting the technical</div>
+              <div className="p-l">groundwork for my future specialization</div>
+              <div className="p-l">in complex systems and web applications.</div>
             </AppearTitle>
           </div>
         </>

@@ -47,6 +47,9 @@
     .rightContainer {
       height: auto;
       grid-column: 11 / 17;
+      @include mobile {
+        display: none;
+      }
     }
   }
 
@@ -91,7 +94,9 @@
 
   .rightContainerMobile {
     background-color: var(--white);
+    display: none;
     @include mobile {
+      display: block;
       height: auto;
       padding-top: var(--layout-columns-gap);
       box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.04) var(--white);
