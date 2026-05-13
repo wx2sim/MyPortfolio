@@ -16,4 +16,6 @@ export const useStore = create((set) => ({
   setIsAbout: (isAbout) => set({ isAbout }),
   language: 'en',
   setLanguage: (language) => set({ language }),
+  accentColor: '#8A2BE2',
+  setAccentColor: (accentColor) => set({ accentColor }),
 }));

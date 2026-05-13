@@ -10,6 +10,7 @@ import { MeshTransmissionMaterial } from '@react-three/drei';
 import { easing } from 'maath';
 import { useFrame } from '@react-three/fiber';
 import useIsMobile from '@src/hooks/useIsMobile';
+import { useStore } from '@src/store';
 
 const accents = ['#8A2BE2', '#FF1493', '#FFFF00', '#DC143C'];
 
@@ -24,6 +25,7 @@ export default function FloatRigidBody({ totalCount, transparentCount }) {
   const [currentAccentIndex, setCurrentAccentIndex] = useState(0);
 
   const normalCount = totalCount - transparentCount;
+  const setAccentColor = useStore((state) => state.setAccentColor);
 
   const {
     factors,
@@ -82,11 +84,15 @@ export default function FloatRigidBody({ totalCount, transparentCount }) {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentAccentIndex((prevIndex) => (prevIndex + 1) % accents.length);
+      setCurrentAccentIndex((prevIndex) => {
+        const nextIndex = (prevIndex + 1) % accents.length;
+        setAccentColor(accents[nextIndex]);
+        return nextIndex;
+      });
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [setAccentColor]);
 
   useFrame((state) => {
     if (apiNormal.current) {

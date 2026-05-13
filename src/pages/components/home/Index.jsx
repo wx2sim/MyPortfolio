@@ -97,7 +97,9 @@ const performMoves = (rectangles, gridWidth, gridHeight) => {
 
 function Home() {
   const isMobile = useIsMobile();
-  const [language] = useStore(useShallow((state) => [state.language]));
+  const [language, accentColor] = useStore(
+    useShallow((state) => [state.language, state.accentColor]),
+  );
   const t = translations[language].home;
 
   const [timeline, setTimeline] = useState(null);
@@ -270,7 +272,15 @@ function Home() {
       <div className={clsx(styles.topContainer, 'layout-grid-inner')}>
         <div className={styles.leftContainer}>
           <h2 className="h2">{t.title}</h2>
-          <h2 className={clsx('h2', 'bold')}>{t.subtitle}</h2>
+          <h2
+            className={clsx('h2', 'bold')}
+            style={{
+              color: accentColor,
+              transition: 'color 1.5s ease-out',
+            }}
+          >
+            {t.subtitle}
+          </h2>
         </div>
         <h6 className={clsx('h6', styles.rightContainer, 'bidi-text')}>
           {t.intro}
