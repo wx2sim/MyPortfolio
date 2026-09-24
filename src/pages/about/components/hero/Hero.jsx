@@ -60,7 +60,7 @@ function Hero() {
           <Image
             priority
             quality={100}
-            src="/WASSIM/back.webp"
+            src="/WASSIM/backwass.jpg"
             sizes="100%"
             fill
             alt="Wassim Mahdjoubi Back"

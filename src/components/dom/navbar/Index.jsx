@@ -2,7 +2,6 @@ import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Link from 'next/link';
 import MenuButton from '@src/components/dom/navbar/components/MenuButton';
 import MenuLinks from '@src/components/dom/navbar/components/MenuLinks';
-import LanguageSwitcher from '@src/components/dom/navbar/components/LanguageSwitcher';
 import clsx from 'clsx';
 import styles from '@src/components/dom/navbar/styles/index.module.scss';
 import { useCallback, useRef } from 'react';
@@ -87,7 +86,6 @@ function Navbar() {
           </Link>
 
           <div className={styles.rightContainer}>
-            {!isMobile && <LanguageSwitcher />}
             {!isMobile && (
               <ButtonLink
                 href="mailto:mahdjoubi.wassim@gmail.com"

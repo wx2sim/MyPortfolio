@@ -10,9 +10,9 @@ const translations = {
     },
     home: {
       title: 'Together, We Can Make a',
-      subtitle: 'Differance',
+      subtitle: ' Difference',
       intro:
-        "Full-Stack Software Engineer based in Algeria, specializing in engineering high-performance web and mobile applications.",
+        'Full-Stack Software Engineer based in Algeria, specializing in engineering high-performance web and mobile applications.',
       scrollDown: 'Scroll Down',
     },
     about: {
